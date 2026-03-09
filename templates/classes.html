@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}料理教室 - Totonou{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3">料理教室</h1>
+        <p class="lead text-muted">料理の楽しさを一緒に学びましょう</p>
+    </div>
+
+    <!-- Classes Grid -->
+    <div class="row">
+        {% for class in classes %}
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 shadow-sm hover-lift">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <img src="{{ class.image }}" class="img-fluid rounded-start h-100 object-cover" alt="{{ class.title }}">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body d-flex flex-column h-100">
+                            <h5 class="card-title">{{ class.title }}</h5>
+                            <p class="card-text flex-grow-1">{{ class.description }}</p>
+
+                            <div class="class-details mb-3">
+                                <div class="d-flex align-items-center mb-1">
+                                    <i class="fas fa-calendar text-brown me-2"></i>
+                                    <span>{{ class.date }}</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-1">
+                                    <i class="fas fa-clock text-brown me-2"></i>
+                                    <span>{{ class.time }}</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-users text-brown me-2"></i>
+                                    <span>定員 {{ class.capacity }}名</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-orange mb-0">¥{{ class.price }}</span>
+                                <a href="{{ url_for('class_detail', class_id=class.id) }}" class="btn btn-brown">
+                                    <i class="fas fa-info-circle me-1"></i>詳細
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-5">
+        <div class="bg-light rounded p-4">
+            <h3 class="mb-3">料理教室のお申し込み・お問い合わせ</h3>
+            <p class="mb-4">開催日程や詳細についてのご質問など、お気軽にお問い合わせください。</p>
+            <a href="{{ url_for('contact') }}" class="btn btn-brown btn-lg">
+                <i class="fas fa-envelope me-2"></i>お問い合わせ
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.object-cover {
+    object-fit: cover;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+.class-details {
+    font-size: 0.9em;
+}
+
+.text-brown {
+    color: #8B4513 !important;
+}
+</style>
+{% endblock %}

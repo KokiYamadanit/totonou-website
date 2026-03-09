@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}商品一覧 - Totonou{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3">商品一覧</h1>
+        <p class="lead text-muted">厳選された調味料をご紹介いたします</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-center flex-wrap gap-2">
+                <button class="btn btn-outline-brown active" onclick="filterProducts('all')">すべて</button>
+                <button class="btn btn-outline-brown" onclick="filterProducts('醤油')">醤油</button>
+                <button class="btn btn-outline-brown" onclick="filterProducts('味噌')">味噌</button>
+                <button class="btn btn-outline-brown" onclick="filterProducts('ドレッシング')">ドレッシング</button>
+                <button class="btn btn-outline-brown" onclick="filterProducts('スパイス')">スパイス</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row" id="productsGrid">
+        {% for product in products %}
+        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="{{ product.category }}">
+            <div class="card h-100 shadow-sm hover-lift">
+                <img src="{{ product.image }}" class="card-img-top" alt="{{ product.name }}">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title mb-0">{{ product.name }}</h5>
+                        <span class="badge bg-brown">{{ product.category }}</span>
+                    </div>
+                    <p class="card-text flex-grow-1">{{ product.description }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="h4 text-orange mb-0">¥{{ product.price }}</span>
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-brown">
+                            <i class="fas fa-eye me-1"></i>詳細
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- No products message -->
+    <div class="text-center mt-5 d-none" id="noProducts">
+        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">該当する商品が見つかりません</h4>
+    </div>
+</div>
+
+<script>
+function filterProducts(category) {
+    const products = document.querySelectorAll('.product-item');
+    const buttons = document.querySelectorAll('.btn-outline-brown');
+    const noProducts = document.getElementById('noProducts');
+
+    // Update button states
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    let visibleCount = 0;
+
+    products.forEach(product => {
+        if (category === 'all' || product.dataset.category === category) {
+            product.style.display = 'block';
+            visibleCount++;
+        } else {
+            product.style.display = 'none';
+        }
+    });
+
+    // Show/hide no products message
+    if (visibleCount === 0) {
+        noProducts.classList.remove('d-none');
+    } else {
+        noProducts.classList.add('d-none');
+    }
+}
+</script>
+{% endblock %}

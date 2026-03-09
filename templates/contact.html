@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}お問い合わせ - Totonou{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h1 class="display-4 mb-3">お問い合わせ</h1>
+                <p class="lead text-muted">ご質問・お申し込みなど、お気軽にお問い合わせください</p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label for="name" class="form-label">お名前 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-lg" id="name" name="name" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="email" class="form-label">メールアドレス <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control form-control-lg" id="email" name="email" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="subject" class="form-label">件名</label>
+                            <select class="form-select form-select-lg" id="subject" name="subject">
+                                <option value="">選択してください</option>
+                                <option value="product">商品について</option>
+                                <option value="class">料理教室について</option>
+                                <option value="business">業務提携について</option>
+                                <option value="other">その他</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label">メッセージ <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="message" name="message" rows="6" placeholder="お問い合わせ内容をご記入ください" required></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-brown btn-lg px-5">
+                                <i class="fas fa-paper-plane me-2"></i>送信する
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="row mt-5">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-map-marker-alt fa-3x text-brown"></i>
+                    </div>
+                    <h5>住所</h5>
+                    <p class="text-muted">東京都渋谷区<br>代々木公園通り 1-2-3</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-phone fa-3x text-brown"></i>
+                    </div>
+                    <h5>電話</h5>
+                    <p class="text-muted">03-1234-5678<br>平日 9:00-18:00</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-envelope fa-3x text-brown"></i>
+                    </div>
+                    <h5>メール</h5>
+                    <p class="text-muted">info@totonou.com<br>24時間受付</p>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="mt-5">
+                <h3 class="text-center mb-4">よくあるご質問</h3>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                商品の配送について教えてください
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                全国送料無料でお届けいたします。注文から3-5営業日以内に発送いたします。
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                料理教室のキャンセルについて
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                開催日の3日前までキャンセル可能です。それ以降のキャンセルは料金の50%をキャンセル料として頂戴いたします。
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                初心者でも参加できますか？
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                はい、初心者の方も大歓迎です。経験豊富な講師が丁寧にご指導いたします。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.text-brown {
+    color: #8B4513 !important;
+}
+
+.contact-icon {
+    color: #8B4513;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #8B4513;
+    box-shadow: 0 0 0 0.2rem rgba(139, 69, 19, 0.25);
+}
+
+.btn-brown {
+    background-color: #8B4513;
+    border-color: #8B4513;
+}
+
+.btn-brown:hover {
+    background-color: #6B4423;
+    border-color: #6B4423;
+}
+</style>
+{% endblock %}
